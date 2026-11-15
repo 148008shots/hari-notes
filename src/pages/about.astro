@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/site";
+---
+<BaseLayout title="关于 · hari-Notes" description="关于 hari-Notes 和内容维护方式。">
+  <section class="page-section">
+    <div class="main-container">
+      <h1 class="page-title">关于</h1>
+      <div style="margin-top: 34px;">
+        <section class="about-section">
+          <h2>这个站点是什么</h2>
+          <p>
+            hari-Notes 是一个中文个人知识站，用来沉淀项目说明、学习笔记、方法模板和长期有用的结论。
+          </p>
+        </section>
+
+        <section class="about-section">
+          <h2>内容方向</h2>
+          <ul>
+            <li>项目记录：正在做什么、为什么做、进展如何。</li>
+            <li>知识沉淀：经过验证的方法、踩坑结论和模板。</li>
+            <li>长期笔记：可以反复回看和修订的内容。</li>
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h2>如何更新</h2>
+          <p>
+            新增内容时，在对应内容目录创建 Markdown 文件，然后提交 Git。GitHub Actions 会自动构建并发布到 GitHub Pages。
+          </p>
+          <p><a href={withBase("/notes/")}>查看现有笔记 →</a></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

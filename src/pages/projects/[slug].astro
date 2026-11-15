@@ -1,0 +1,44 @@
+---
+import MarkdownLayout from "../../layouts/MarkdownLayout.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { projectStatusClasses, projectStatusLabels, type ProjectStatus } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"projects">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const status = entry.data.status as ProjectStatus;
+---
+<MarkdownLayout title={`${entry.data.title} · hari-Notes`} description={entry.data.description}>
+  <div class="card-meta">
+    <span class={`status ${projectStatusClasses[status]}`}>{projectStatusLabels[status]}</span>
+    {entry.data.stack.map((item) => (
+      <span class="tag">{item}</span>
+    ))}
+  </div>
+
+  {
+    entry.data.links.length > 0 && (
+      <p style="margin-top: 18px;">
+        相关链接：
+        {entry.data.links.map((link) => (
+          <a href={link.url} target="_blank" rel="noreferrer noopener">
+            {link.label}
+          </a>
+        ))}
+      </p>
+    )
+  }
+
+  <Content />
+</MarkdownLayout>

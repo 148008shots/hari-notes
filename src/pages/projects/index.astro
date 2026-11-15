@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { withBase } from "../../lib/site";
+import { projectStatusClasses, projectStatusLabels, type ProjectStatus } from "../../lib/format";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured)
+);
+---
+<BaseLayout title="项目 · hari-Notes" description="个人项目列表、技术栈、状态和相关链接。">
+  <section class="page-section">
+    <div class="main-container">
+      <h1 class="page-title">项目</h1>
+      <p class="section-intro">记录正在维护、暂时暂停或已经完成的项目。</p>
+      <div class="card-grid" style="margin-top: 34px;">
+        {
+          projects.map((entry) => (
+            <article class="card">
+              <h3>
+                <a href={withBase(`/projects/${entry.id}/`)}>{entry.data.title}</a>
+              </h3>
+              <p>{entry.data.description}</p>
+              <div class="card-meta">
+                <span class={`status ${projectStatusClasses[entry.data.status as ProjectStatus]}`}>
+                  {projectStatusLabels[entry.data.status as ProjectStatus]}
+                </span>
+                {entry.data.stack.map((item) => (
+                  <span class="tag">{item}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      {
+        projects.length === 0 && <div class="empty-state">还没有项目。新增项目 Markdown 文件后即可显示在这里。</div>
+      }
+    </div>
+  </section>
+</BaseLayout>

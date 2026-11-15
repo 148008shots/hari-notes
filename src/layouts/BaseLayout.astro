@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "hari-Notes：记录个人项目与知识沉淀的静态站点。" } = Astro.props;
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { label: "首页", href: withBase("/") },
+  { label: "项目", href: withBase("/projects/") },
+  { label: "笔记", href: withBase("/notes/") },
+  { label: "关于", href: withBase("/about/") },
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={withBase("/")}>
+          <span class="brand-mark">HN</span>
+          <span>hari-Notes</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          {
+            navItems.map((item) => (
+              <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© {new Date().getFullYear()} hari-Notes · 用 Git 与 Markdown 持续沉淀</p>
+      </div>
+    </footer>
+  </body>
+</html>

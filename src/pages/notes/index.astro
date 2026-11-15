@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { withBase } from "../../lib/site";
+import { formatDate } from "../../lib/format";
+
+const notes = (await getCollection("notes")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+<BaseLayout title="笔记 · hari-Notes" description="个人学习记录、方法沉淀和长期笔记。">
+  <section class="page-section">
+    <div class="main-container">
+      <h1 class="page-title">笔记</h1>
+      <p class="section-intro">这里保存个人知识沉淀、方法模板和值得回看的内容。</p>
+      <div class="card-grid" style="margin-top: 34px;">
+        {
+          notes.map((entry) => (
+            <article class="card">
+              <h3>
+                <a href={withBase(`/notes/${entry.id}/`)}>{entry.data.title}</a>
+              </h3>
+              <p>{entry.data.description}</p>
+              <div class="card-meta">
+                <span class="date">{formatDate(entry.data.date)}</span>
+                {entry.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      {
+        notes.length === 0 && <div class="empty-state">还没有笔记。新增 Markdown 文件后即可显示在这里。</div>
+      }
+    </div>
+  </section>
+</BaseLayout>

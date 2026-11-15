@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { withBase } from "../lib/site";
+import { formatDate, projectStatusClasses, projectStatusLabels, type ProjectStatus } from "../lib/format";
+
+const notes = (await getCollection("notes")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const projects = (await getCollection("projects")).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured)
+);
+const latestNotes = notes.slice(0, 3);
+const selectedProjects = projects.slice(0, 2);
+---
+<BaseLayout title="hari-Notes · 个人项目与知识沉淀" description="一个使用 Astro 和 Markdown 维护的中文个人知识站。">
+  <section class="hero">
+    <div class="main-container">
+      <span class="hero-kicker">Static · Markdown · Git</span>
+      <h1>把项目经验和个人知识，沉淀成可回看的网站。</h1>
+      <p class="hero-copy">
+        hari-Notes 使用 Astro 生成静态页面，用 Markdown 记录项目和笔记。更新时只需要修改内容文件、提交 Git，网站就会自动部署。
+      </p>
+      <div class="hero-actions">
+        <a class="button" href={withBase("/notes/")}>浏览笔记</a>
+        <a class="button secondary" href={withBase("/projects/")}>查看项目</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="main-container">
+      <div class="section-heading">
+        <h2>精选项目</h2>
+        <a href={withBase("/projects/")}>全部项目 →</a>
+      </div>
+      <div class="card-grid">
+        {
+          selectedProjects.map((entry) => (
+            <article class="card">
+              <h3>
+                <a href={withBase(`/projects/${entry.id}/`)}>{entry.data.title}</a>
+              </h3>
+              <p>{entry.data.description}</p>
+              <div class="card-meta">
+                <span class={`status ${projectStatusClasses[entry.data.status as ProjectStatus]}`}>
+                  {projectStatusLabels[entry.data.status as ProjectStatus]}
+                </span>
+                {entry.data.stack.slice(0, 2).map((item) => (
+                  <span class="tag">{item}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="main-container">
+      <div class="section-heading">
+        <h2>最新笔记</h2>
+        <a href={withBase("/notes/")}>全部笔记 →</a>
+      </div>
+      <div class="card-grid">
+        {
+          latestNotes.map((entry) => (
+            <article class="card">
+              <h3>
+                <a href={withBase(`/notes/${entry.id}/`)}>{entry.data.title}</a>
+              </h3>
+              <p>{entry.data.description}</p>
+              <div class="card-meta">
+                <span class="date">{formatDate(entry.data.date)}</span>
+                {entry.data.tags.slice(0, 2).map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
