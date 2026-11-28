@@ -1,0 +1,48 @@
+name: Update movie data
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 每周一 08:00（Asia/Shanghai）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-movies
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch movie data
+        run: node scripts/update-movies.mjs
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/movies.json public/movies
+          if git diff --staged --quiet; then
+            echo "No movie data changes."
+          else
+            git commit -m "chore: update movie data"
+            git push
+          fi
+
+  deploy:
+    needs: update
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

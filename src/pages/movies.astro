@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  movies,
+  moviesData,
+  formatRatingCount,
+  movieDateLabel,
+  posterSrc,
+  todayInShanghai,
+  type Movie,
+} from "../lib/movies";
+
+const INITIAL_COUNT = 20;
+const today = todayInShanghai();
+const visibleCount = Math.min(INITIAL_COUNT, movies.length);
+const remainingCount = movies.length - visibleCount;
+
+function metaLine(movie: Movie): string {
+  const parts: string[] = [];
+  if (movie.year) parts.push(movie.year);
+  if (movie.genres.length > 0) parts.push(movie.genres.join(" / "));
+  if (movie.countries.length > 0) parts.push(movie.countries.join(" / "));
+  if (movie.duration) parts.push(movie.duration);
+  return parts.join(" · ");
+}
+---
+<BaseLayout
+  title="近期院线 · hari-Notes"
+  description="豆瓣正在热映电影榜单，包含海报、上映日期、类型、主创、片长和评分。"
+>
+  <section class="page-section movie-page">
+    <div class="main-container">
+      <header class="movie-page-header">
+        <div>
+          <span class="hero-kicker">正在热映 · 豆瓣片单</span>
+          <h1 class="page-title">近期院线</h1>
+          <p class="section-intro">
+            收录当前院线正在热映的电影，按上映日期倒序。数据来自豆瓣电影公开接口，每周自动更新。
+          </p>
+        </div>
+        <div class="movie-summary" aria-label="电影数据摘要">
+          <span>收录 {movies.length} 部</span>
+          <span>片单共 {moviesData.totalAvailable} 部</span>
+          <span>更新于 {moviesData.updatedAtLabel}</span>
+        </div>
+      </header>
+
+      {
+        movies.length === 0 ? (
+          <div class="empty-state">暂时没有可显示的电影数据，请稍后再试。</div>
+        ) : (
+          <div class="movie-table-wrap">
+            <table class="movie-table">
+              <thead>
+                <tr>
+                  <th scope="col">影片</th>
+                  <th scope="col">上映日期</th>
+                  <th scope="col">主创</th>
+                  <th scope="col">豆瓣评分</th>
+                  <th scope="col">详情</th>
+                </tr>
+              </thead>
+              <tbody>
+                {movies.map((movie, index) => (
+                  <tr hidden={index >= visibleCount}>
+                    <td class="movie-cell-main">
+                      <div class="movie-main">
+                        <div class="poster-frame">
+                          <img
+                            src={posterSrc(movie)}
+                            alt={`${movie.title} 海报`}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                        <div class="movie-info">
+                          <h2>
+                            <a href={movie.doubanUrl} target="_blank" rel="noopener noreferrer">
+                              {movie.title}
+                            </a>
+                          </h2>
+                          <p class="movie-meta">{metaLine(movie)}</p>
+                          {movie.shortComment && (
+                            <p class="movie-comment">
+                              <span class="comment-label">短评</span>“{movie.shortComment}”
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td data-label="上映日期">
+                      <span class={`movie-date ${movie.releaseDate === today ? "is-today" : ""}`}>
+                        {movieDateLabel(movie, today)}
+                      </span>
+                    </td>
+                    <td data-label="主创" class="movie-credits">
+                      <p>
+                        <span>导演</span>
+                        {movie.directors.length > 0 ? movie.directors.join("、") : "—"}
+                      </p>
+                      <p>
+                        <span>主演</span>
+                        {movie.actors.length > 0 ? movie.actors.join("、") : "—"}
+                      </p>
+                    </td>
+                    <td data-label="豆瓣评分">
+                      {movie.rating ? (
+                        <span class="movie-rating">
+                          <span class="rating-value">{movie.rating.toFixed(1)}</span>
+                          <span class="rating-count">{formatRatingCount(movie.ratingCount)} 人</span>
+                        </span>
+                      ) : (
+                        <span class="rating-empty">暂无评分</span>
+                      )}
+                    </td>
+                    <td data-label="详情">
+                      <a class="movie-link" href={movie.doubanUrl} target="_blank" rel="noopener noreferrer">
+                        豆瓣 →
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+
+      {
+        remainingCount > 0 && (
+          <button id="load-more-movies" class="button secondary load-more" type="button">
+            加载更多（还有 {remainingCount} 部）
+          </button>
+        )
+      }
+
+      <p class="movie-footnote">
+        数据来自
+        <a href={moviesData.sourceUrl} target="_blank" rel="noopener noreferrer">豆瓣电影</a>
+        · 仅用于个人学习与展示 · 海报版权归各片方所有
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const button = document.getElementById("load-more-movies");
+    if (button) {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".movie-table tbody tr[hidden]").forEach((row) => {
+          row.removeAttribute("hidden");
+        });
+        button.remove();
+      });
+    }
+  </script>
+</BaseLayout>
+

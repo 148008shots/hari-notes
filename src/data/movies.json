@@ -1,0 +1,1287 @@
+{
+  "updatedAt": "2026-11-28T10:39:15.259Z",
+  "updatedAtLabel": "2026-11-28 18:39",
+  "source": "豆瓣电影 · 正在热映",
+  "sourceUrl": "https://m.douban.com/movie/",
+  "totalAvailable": 79,
+  "movies": [
+    {
+      "id": "36313679",
+      "title": "时间里的爱人",
+      "originalTitle": "",
+      "year": "2024",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936889823.jpg",
+      "posterLocal": "/movies/36313679.jpg",
+      "releaseDate": "2026-11-28",
+      "releaseDateLabel": "11月28日",
+      "genres": [
+        "剧情",
+        "爱情"
+      ],
+      "countries": [
+        "英国"
+      ],
+      "directors": [
+        "约翰·克劳利"
+      ],
+      "actors": [
+        "安德鲁·加菲尔德",
+        "弗洛伦丝·皮尤",
+        "格瑞斯·德兰妮",
+        "李·布雷斯维特",
+        "伊芙·希德"
+      ],
+      "duration": "106分钟",
+      "rating": 6.4,
+      "ratingCount": 5880,
+      "shortComment": "精准投送给中产白人观众的淡淡的神经喜剧，乡下的豪宅，伦敦富人区的高档公寓，fine dining主厨，虽然缺乏私人经验但仍然看得出对癌症与分娩符号化的肤浅挪用，强行的生育观念更是费解，但意外地还是被各种片段打动，看的时候一直在脑中播放Sufjan Stevens。邻座的两位白人女观众哭到天昏地暗，对这部电影的评价和你的肤色、你的银行账户数字、你的医疗记录成反比。",
+      "doubanUrl": "https://movie.douban.com/subject/36313679/"
+    },
+    {
+      "id": "36146246",
+      "title": "世界日出时",
+      "originalTitle": "",
+      "year": "2025",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937756380.jpg",
+      "posterLocal": "/movies/36146246.jpg",
+      "releaseDate": "2026-11-28",
+      "releaseDateLabel": "11月28日",
+      "genres": [
+        "剧情",
+        "奇幻"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "祝新"
+      ],
+      "actors": [
+        "陈燕",
+        "王科",
+        "王音洁",
+        "马越波",
+        "周佳琦"
+      ],
+      "duration": "101分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "想起了小时候在棉被另一角的妈妈，和永远轻盈翠绿的杭州 / 25.02.18 柏林",
+      "doubanUrl": "https://movie.douban.com/subject/36146246/"
+    },
+    {
+      "id": "37028707",
+      "title": "指尖谋杀",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937703349.jpg",
+      "posterLocal": "/movies/37028707.jpg",
+      "releaseDate": "2026-11-28",
+      "releaseDateLabel": "11月28日",
+      "genres": [
+        "犯罪",
+        "悬疑"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "郭容非"
+      ],
+      "actors": [
+        "周依然",
+        "梁靖康",
+        "周放",
+        "曾梦雪",
+        "李萍"
+      ],
+      "duration": "97分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/37028707/"
+    },
+    {
+      "id": "36754344",
+      "title": "乌龙镇",
+      "originalTitle": "",
+      "year": "2025",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937725227.jpg",
+      "posterLocal": "/movies/36754344.jpg",
+      "releaseDate": "2026-11-28",
+      "releaseDateLabel": "11月28日",
+      "genres": [
+        "剧情",
+        "喜剧",
+        "历史",
+        "奇幻"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "阿年"
+      ],
+      "actors": [
+        "李梦",
+        "宇文秋实",
+        "赵燕国彰",
+        "纪李",
+        "陈创"
+      ],
+      "duration": "92分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/36754344/"
+    },
+    {
+      "id": "37247440",
+      "title": "七犬特攻·沙漠惊天",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937728278.jpg",
+      "posterLocal": "/movies/37247440.jpg",
+      "releaseDate": "2026-11-28",
+      "releaseDateLabel": "11月28日",
+      "genres": [
+        "喜剧",
+        "动作",
+        "犯罪",
+        "惊悚"
+      ],
+      "countries": [
+        "沙特阿拉伯"
+      ],
+      "directors": [
+        "阿迪尔·埃尔·阿比",
+        "比拉勒·法拉赫"
+      ],
+      "actors": [
+        "艾哈迈德·埃兹",
+        "卡里姆·阿卜杜勒·阿齐兹",
+        "莫妮卡·贝鲁奇",
+        "吉安卡罗·埃斯波西托",
+        "马丁·劳伦斯"
+      ],
+      "duration": "108分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "好吧，我是第三个",
+      "doubanUrl": "https://movie.douban.com/subject/37247440/"
+    },
+    {
+      "id": "37154591",
+      "title": "泥面人",
+      "originalTitle": "Clayface",
+      "year": "2026",
+      "poster": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2937582871.jpg",
+      "posterLocal": "/movies/37154591.jpg",
+      "releaseDate": "2026-11-27",
+      "releaseDateLabel": "11月27日",
+      "genres": [
+        "科幻",
+        "犯罪",
+        "惊悚"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "詹姆斯·瓦特金斯"
+      ],
+      "actors": [
+        "汤姆·里斯·哈里斯",
+        "娜奥米·阿基",
+        "大卫·丹席克",
+        "麦克思·明格拉",
+        "埃迪·马森"
+      ],
+      "duration": "107分钟",
+      "rating": 7.9,
+      "ratingCount": 18733,
+      "shortComment": "看过最浪漫的body horror，爱恨到极致时骨血拆塑肉身相融的渴望竟可以被如此精准地具像化。以及Tom Harries单看脸一般，但电影动态帅得吓人，在歌舞厅人潮中心挥手时简直呼风唤雨，恍若鬼神……",
+      "doubanUrl": "https://movie.douban.com/subject/37154591/"
+    },
+    {
+      "id": "37503053",
+      "title": "魔法秘境",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937074540.jpg",
+      "posterLocal": "/movies/37503053.jpg",
+      "releaseDate": "2026-11-27",
+      "releaseDateLabel": "11月27日",
+      "genres": [
+        "喜剧",
+        "动画",
+        "奇幻",
+        "冒险"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "弗恩·维拉桑托恩",
+        "杰森·汉德",
+        "乔西·特立尼达"
+      ],
+      "actors": [
+        "海莉·斯坦菲尔德",
+        "拉什达·琼斯",
+        "朱迪·福斯特",
+        "沃尔顿·戈金斯",
+        "丹·史蒂文斯"
+      ],
+      "duration": "110分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/37503053/"
+    },
+    {
+      "id": "36098322",
+      "title": "循环街区",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2937593655.jpg",
+      "posterLocal": "/movies/36098322.jpg",
+      "releaseDate": "2026-11-27",
+      "releaseDateLabel": "11月27日",
+      "genres": [
+        "爱情",
+        "科幻",
+        "悬疑"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "郑雷"
+      ],
+      "actors": [
+        "邓家佳",
+        "李沐风",
+        "兰西雅",
+        "叶逢春",
+        "赵小东"
+      ],
+      "duration": "88分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/36098322/"
+    },
+    {
+      "id": "33412900",
+      "title": "二十四味",
+      "originalTitle": "",
+      "year": "2024",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2937401916.jpg",
+      "posterLocal": "/movies/33412900.jpg",
+      "releaseDate": "2026-11-27",
+      "releaseDateLabel": "11月27日",
+      "genres": [
+        "剧情",
+        "家庭"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "黄绮玲"
+      ],
+      "actors": [
+        "张艾嘉",
+        "钟镇涛",
+        "袁澧林",
+        "陈颖诗",
+        "李相炫"
+      ],
+      "duration": "127分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/33412900/"
+    },
+    {
+      "id": "27661975",
+      "title": "像风一样自由",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937577118.jpg",
+      "posterLocal": "/movies/27661975.jpg",
+      "releaseDate": "2026-11-27",
+      "releaseDateLabel": "11月27日",
+      "genres": [
+        "爱情"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "韩志"
+      ],
+      "actors": [
+        "范逸臣",
+        "屈菁菁",
+        "李乃文",
+        "鄂靖文",
+        "李勤勤"
+      ],
+      "duration": "107分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/27661975/"
+    },
+    {
+      "id": "37407417",
+      "title": "决胜腊子口",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937772950.jpg",
+      "posterLocal": "/movies/37407417.jpg",
+      "releaseDate": "2026-11-27",
+      "releaseDateLabel": "11月27日",
+      "genres": [
+        "历史",
+        "战争"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "杨健"
+      ],
+      "actors": [
+        "孙锡堃",
+        "许明虎",
+        "张晋菲"
+      ],
+      "duration": "85分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/37407417/"
+    },
+    {
+      "id": "37297313",
+      "title": "马兰花开的声音",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937533289.jpg",
+      "posterLocal": "/movies/37297313.jpg",
+      "releaseDate": "2026-11-25",
+      "releaseDateLabel": "11月25日",
+      "genres": [
+        "剧情"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "⻢晓静"
+      ],
+      "actors": [
+        "倪大红",
+        "黄梦莹",
+        "牛犇",
+        "李铭均",
+        "黄小柠"
+      ],
+      "duration": null,
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "只看了最后四十分钟，就先不评分了，过两天会二刷的。结尾看哭了，大部分时间还不错 ps本来以为是纪录片，没想到是剧情片😂",
+      "doubanUrl": "https://movie.douban.com/subject/37297313/"
+    },
+    {
+      "id": "35068655",
+      "title": "试探",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2937437804.jpg",
+      "posterLocal": "/movies/35068655.jpg",
+      "releaseDate": "2026-11-21",
+      "releaseDateLabel": "11月21日",
+      "genres": [
+        "悬疑",
+        "惊悚"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "侯逍遥"
+      ],
+      "actors": [
+        "冯绍峰",
+        "陈雨锶",
+        "李梦",
+        "郭月",
+        "车晓"
+      ],
+      "duration": "106分钟",
+      "rating": 4.8,
+      "ratingCount": 1455,
+      "shortComment": "如果新导演只能用这样的翻拍剧本作为自己的首作，那自己要完，市场更完。",
+      "doubanUrl": "https://movie.douban.com/subject/35068655/"
+    },
+    {
+      "id": "36915988",
+      "title": "饥饿游戏：收获日出",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937429510.jpg",
+      "posterLocal": "/movies/36915988.jpg",
+      "releaseDate": "2026-11-20",
+      "releaseDateLabel": "11月20日",
+      "genres": [
+        "动作",
+        "科幻",
+        "冒险"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "弗朗西斯·劳伦斯"
+      ],
+      "actors": [
+        "约瑟夫·扎达",
+        "杰西·普莱蒙",
+        "拉尔夫·费因斯",
+        "格伦·克洛斯",
+        "基南·卡尔金"
+      ],
+      "duration": "159分钟",
+      "rating": 6.3,
+      "ratingCount": 35998,
+      "shortComment": "再用动物咬人的死法你给我试试看。。。导演疑似山穷水尽",
+      "doubanUrl": "https://movie.douban.com/subject/36915988/"
+    },
+    {
+      "id": "35622269",
+      "title": "霹雳英雄：素还真",
+      "originalTitle": "",
+      "year": "2022",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937648552.jpg",
+      "posterLocal": "/movies/35622269.jpg",
+      "releaseDate": "2026-11-20",
+      "releaseDateLabel": "11月20日",
+      "genres": [
+        "剧情",
+        "武侠",
+        "古装"
+      ],
+      "countries": [
+        "中国台湾"
+      ],
+      "directors": [
+        "黄强华",
+        "王嘉祥",
+        "郑保品"
+      ],
+      "actors": [
+        "黄文择"
+      ],
+      "duration": "102分钟",
+      "rating": 6.8,
+      "ratingCount": 1770,
+      "shortComment": "剧情工整但老套。谈无欲要是一直是彩蛋里的这尊偶，日月我早就磕上了。PS真喜欢彩蛋里这段欢快的BGM",
+      "doubanUrl": "https://movie.douban.com/subject/35622269/"
+    },
+    {
+      "id": "39031675",
+      "title": "金哲",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937372163.jpg",
+      "posterLocal": "/movies/39031675.jpg",
+      "releaseDate": "2026-11-20",
+      "releaseDateLabel": "11月20日",
+      "genres": [
+        "剧情",
+        "喜剧",
+        "家庭"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "金成峰"
+      ],
+      "actors": [
+        "王振鑫",
+        "俞智元",
+        "李玉姬",
+        "谭弋轩",
+        "钟艺"
+      ],
+      "duration": "108分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/39031675/"
+    },
+    {
+      "id": "35211934",
+      "title": "深度安静",
+      "originalTitle": "",
+      "year": "2025",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2923391533.jpg",
+      "posterLocal": "/movies/35211934.jpg",
+      "releaseDate": "2026-11-19",
+      "releaseDateLabel": "11月19日",
+      "genres": [
+        "剧情"
+      ],
+      "countries": [
+        "中国台湾"
+      ],
+      "directors": [
+        "沈可尚"
+      ],
+      "actors": [
+        "张孝全",
+        "林依晨",
+        "金士杰",
+        "丁宁",
+        "陈季霞"
+      ],
+      "duration": "108分钟",
+      "rating": 6.8,
+      "ratingCount": 5085,
+      "shortComment": "同样是性侵，在同一个时代节点，女导演拍了一个战胜伤痛的女性要做世界的主人，男导演拍了一个脆弱被击败的女性",
+      "doubanUrl": "https://movie.douban.com/subject/35211934/"
+    },
+    {
+      "id": "1292001",
+      "title": "海上钢琴师",
+      "originalTitle": "",
+      "year": "1998",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2914698334.jpg",
+      "posterLocal": "/movies/1292001.jpg",
+      "releaseDate": "2026-11-15",
+      "releaseDateLabel": "11月15日",
+      "genres": [
+        "剧情",
+        "音乐"
+      ],
+      "countries": [
+        "意大利"
+      ],
+      "directors": [
+        "朱塞佩·托纳多雷"
+      ],
+      "actors": [
+        "蒂姆·罗斯",
+        "普路特·泰勒·文斯",
+        "比尔·努恩",
+        "克兰伦斯·威廉姆斯三世",
+        "梅兰尼·蒂埃里"
+      ],
+      "duration": "120分钟",
+      "rating": 9.3,
+      "ratingCount": 1915409,
+      "shortComment": "某一天我突然明白，他不能离开的不是那艘船，而是那片养育他的精神家园",
+      "doubanUrl": "https://movie.douban.com/subject/1292001/"
+    },
+    {
+      "id": "37409137",
+      "title": "我没错！",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937345969.jpg",
+      "posterLocal": "/movies/37409137.jpg",
+      "releaseDate": "2026-11-14",
+      "releaseDateLabel": "11月14日",
+      "genres": [
+        "剧情",
+        "喜剧",
+        "犯罪"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "宗海英"
+      ],
+      "actors": [
+        "佟丽娅",
+        "王皓",
+        "王智",
+        "吴优",
+        "王丽坤"
+      ],
+      "duration": "106分钟",
+      "rating": 5.4,
+      "ratingCount": 3108,
+      "shortComment": "买票的理由：张慧雯已经很久没有在电影里出现了，王皓的出现外加同样加了点喜剧元素，像是《蒸蒸日上》已经提前为角色开了个小传。但最终故事的感觉很简单，讯息传递也实在肤浅；整个过程无论是把各个角色串联起来，结局照想得到的方式勉强维持“普法教育”都特别特别平铺直叙，甚至不及片名里的感叹号有感染力。",
+      "doubanUrl": "https://movie.douban.com/subject/37409137/"
+    },
+    {
+      "id": "37388286",
+      "title": "夫妻一场",
+      "originalTitle": "",
+      "year": "2025",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936798165.jpg",
+      "posterLocal": "/movies/37388286.jpg",
+      "releaseDate": "2026-11-13",
+      "releaseDateLabel": "11月13日",
+      "genres": [
+        "纪录片"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "秦潇越"
+      ],
+      "actors": [
+        "李欣冉"
+      ],
+      "duration": "101分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "夫妻一场，看完了。 还不错，但感觉不如《巢》，因为巢看完不会觉得男主角是个傻叉，而这部不仅觉得是俩傻叉，甚至还觉得他们有点恶。而且对于我来说，拍傻叉，然后证明他确实傻叉，没那么有意思。",
+      "doubanUrl": "https://movie.douban.com/subject/37388286/"
+    },
+    {
+      "id": "35211543",
+      "title": "无可替代的你",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2934252629.jpg",
+      "posterLocal": "/movies/35211543.jpg",
+      "releaseDate": "2026-11-11",
+      "releaseDateLabel": "11月11日",
+      "genres": [
+        "喜剧",
+        "爱情"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "杜斌"
+      ],
+      "actors": [
+        "康玥",
+        "王乐",
+        "唐剑柔",
+        "卢庚戌",
+        "孔令法"
+      ],
+      "duration": "103分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "",
+      "doubanUrl": "https://movie.douban.com/subject/35211543/"
+    },
+    {
+      "id": "36154923",
+      "title": "爷爷奶奶那些事",
+      "originalTitle": "",
+      "year": "2024",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937161249.jpg",
+      "posterLocal": "/movies/36154923.jpg",
+      "releaseDate": "2026-11-10",
+      "releaseDateLabel": "11月10日",
+      "genres": [
+        "纪录片"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "杨骊珠"
+      ],
+      "actors": [
+        "邓桂英",
+        "杨桥源",
+        "杨骊珠"
+      ],
+      "duration": "81分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "喜欢独立思想有生命力的奶奶，也被爷爷的遗言寄语和随水而去打动，当然他们是各自复杂且局限的，但也都是真实的一部分，真实自有触动人的力量，即便是小切口的私影像（但角度不小论题不私）",
+      "doubanUrl": "https://movie.douban.com/subject/36154923/"
+    },
+    {
+      "id": "36424371",
+      "title": "我们仅有一次的人生",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936815515.jpg",
+      "posterLocal": "/movies/36424371.jpg",
+      "releaseDate": "2026-11-07",
+      "releaseDateLabel": "11月7日",
+      "genres": [
+        "剧情"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "孙傲谦"
+      ],
+      "actors": [
+        "宋佳",
+        "文淇",
+        "祖峰",
+        "张占义",
+        "马羚"
+      ],
+      "duration": "113分钟",
+      "rating": 5.8,
+      "ratingCount": 7732,
+      "shortComment": "16th BJIFF＃北影节第九部 空有画面没有灵魂的创作，开头和结尾是最有灵气的地方，但其他地方完全只是画面的堆砌。两位女性角色的连接极其薄弱，情感冲突极其割裂，但或许导演安排的两位角色之间本来存在一些暧昧的情愫。除女主之外，对于两个逝者家庭的探讨也浮于表面，对于为何不换骨灰的解释不足够让人信服。 当然，宋佳和文淇的表演是很好的，映后宋佳也潸然泪下，理解她和这个角色本身应该产生了很深的连接，但可惜在影像上的呈现不足以打动人。",
+      "doubanUrl": "https://movie.douban.com/subject/36424371/"
+    },
+    {
+      "id": "37295792",
+      "title": "心迷宫之三重罪",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2937022178.jpg",
+      "posterLocal": "/movies/37295792.jpg",
+      "releaseDate": "2026-11-07",
+      "releaseDateLabel": "11月7日",
+      "genres": [
+        "犯罪",
+        "悬疑"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "何念"
+      ],
+      "actors": [
+        "姜武",
+        "杜光祎",
+        "顾鑫",
+        "范祎琳",
+        "王维帅"
+      ],
+      "duration": "98分钟",
+      "rating": 5.9,
+      "ratingCount": 6164,
+      "shortComment": "我画地为牢，忻钰坤！[C]",
+      "doubanUrl": "https://movie.douban.com/subject/37295792/"
+    },
+    {
+      "id": "37822528",
+      "title": "珠穆朗玛：云中彼岸",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2937280981.jpg",
+      "posterLocal": "/movies/37822528.jpg",
+      "releaseDate": "2026-11-06",
+      "releaseDateLabel": "11月6日",
+      "genres": [
+        "纪录片",
+        "运动"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "金国威",
+        "伊丽莎白·柴·瓦沙瑞莉"
+      ],
+      "actors": [
+        "吉姆·莫里森",
+        "希拉莉·尼尔森",
+        "金国威",
+        "伊丽莎白·柴·瓦沙瑞莉",
+        "米奇·谢弗"
+      ],
+      "duration": "115分钟",
+      "rating": 8.5,
+      "ratingCount": 24643,
+      "shortComment": "不要忘记向导Yukta母亲的眼泪，不希望儿子一直往山上跑可是他就是要去，只是为了生计。在本片记录的珠峰攀登中他遭遇雪崩摔断了腿，被28小时惊险救回，但是2026年他再次遭遇雪崩，团队十人全部遇难。",
+      "doubanUrl": "https://movie.douban.com/subject/37822528/"
+    },
+    {
+      "id": "23774856",
+      "title": "戴帽子的猫",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936530304.jpg",
+      "posterLocal": "/movies/23774856.jpg",
+      "releaseDate": "2026-11-06",
+      "releaseDateLabel": "11月6日",
+      "genres": [
+        "喜剧",
+        "动画",
+        "奇幻",
+        "冒险"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "埃丽卡·里维诺亚",
+        "亚历山德罗·卡罗尼"
+      ],
+      "actors": [
+        "比尔·哈德尔",
+        "克索斯利尔·戈麦斯",
+        "迪亚戈·马丁内斯",
+        "马特·贝里",
+        "昆塔·布伦森"
+      ],
+      "duration": "108分钟",
+      "rating": 7.2,
+      "ratingCount": 1798,
+      "shortComment": "某种程度上很像《玩具总动员》，当相比于那个明明可以完结但偏偏还要狗尾续貂无数次的系列来说实在是充满了新颖与有趣：所以我们看到每个总觉得自己不够「跟上时尚」的孩子明明还渴望着那看似幼稚却无忧无虑的童年，妈妈装满了票据和收款单的沉闷纸箱里明明还藏着她曾经也是创意无限的少女的彩色天地，在无数次的逆转时间之后你会发现可能我们更需要的并不是回到过去，却是在现在找到一个真正能做自己的突破口。我们都渴望有一只能在帽子里变出无数戏法的猫，却不知道它其实就藏在我们的无趣和执拗里，在选择另辟蹊径之后突然开始大放异彩。",
+      "doubanUrl": "https://movie.douban.com/subject/23774856/"
+    },
+    {
+      "id": "25798131",
+      "title": "疾速追杀",
+      "originalTitle": "",
+      "year": "2014",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936502228.jpg",
+      "posterLocal": "/movies/25798131.jpg",
+      "releaseDate": "2026-10-30",
+      "releaseDateLabel": "10月30日",
+      "genres": [
+        "动作",
+        "犯罪",
+        "惊悚"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "查德·斯塔赫斯基"
+      ],
+      "actors": [
+        "基努·里维斯",
+        "迈克尔·恩奎斯特",
+        "阿尔菲·艾伦",
+        "阿德琳妮·帕里奇",
+        "布里吉特·莫伊纳汉"
+      ],
+      "duration": "102分钟",
+      "rating": 7.8,
+      "ratingCount": 278755,
+      "shortComment": "基诺里维斯用90分钟阐述了一遍什么叫打狗也要看主人. 高挑纤长的身材在全身黑的正装下显得无比优雅.帅气指数直逼黑客帝国,动作节奏堪比飓风营救.虽然毫无剧情可言,但谁是去看剧情的?只要这个大叔能继续一边耍帅一边干净利落地大杀特杀就值回票价了.",
+      "doubanUrl": "https://movie.douban.com/subject/25798131/"
+    },
+    {
+      "id": "1294417",
+      "title": "笑傲江湖2：东方不败",
+      "originalTitle": "",
+      "year": "1992",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936705828.jpg",
+      "posterLocal": "/movies/1294417.jpg",
+      "releaseDate": "2026-10-30",
+      "releaseDateLabel": "10月30日",
+      "genres": [
+        "动作",
+        "爱情",
+        "武侠",
+        "古装"
+      ],
+      "countries": [
+        "中国香港"
+      ],
+      "directors": [
+        "程小东"
+      ],
+      "actors": [
+        "李连杰",
+        "林青霞",
+        "关之琳",
+        "李嘉欣",
+        "李子雄"
+      ],
+      "duration": "106分钟",
+      "rating": 8.5,
+      "ratingCount": 247152,
+      "shortComment": "东方不败有不切实际的政治抱负,是行动派,是双性恋,懂音乐,他(她)的崇拜者众多,偶尔也摇摆不定犹豫不决,情绪化.但很明显的,她是个朋克,一直到死~~",
+      "doubanUrl": "https://movie.douban.com/subject/1294417/"
+    },
+    {
+      "id": "38230962",
+      "title": "我的身后是祖国",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2929512665.jpg",
+      "posterLocal": "/movies/38230962.jpg",
+      "releaseDate": "2026-10-25",
+      "releaseDateLabel": "10月25日",
+      "genres": [
+        "纪录片"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "肖璞"
+      ],
+      "actors": [],
+      "duration": "90分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "幸福生活来之不易。",
+      "doubanUrl": "https://movie.douban.com/subject/38230962/"
+    },
+    {
+      "id": "37344902",
+      "title": "小羊肖恩3：怪兽来袭",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936509282.jpg",
+      "posterLocal": "/movies/37344902.jpg",
+      "releaseDate": "2026-10-24",
+      "releaseDateLabel": "10月24日",
+      "genres": [
+        "喜剧",
+        "动画"
+      ],
+      "countries": [
+        "英国"
+      ],
+      "directors": [
+        "史蒂夫·考克斯",
+        "马修·沃克"
+      ],
+      "actors": [
+        "贾斯汀·弗莱彻",
+        "约翰·斯帕克斯",
+        "尼娜·索珊娅",
+        "凯特·哈伯",
+        "理查德·韦伯"
+      ],
+      "duration": "81分钟",
+      "rating": 8,
+      "ratingCount": 9257,
+      "shortComment": "很难形容我竟然看小羊肖恩3的电影看哭了⁎ۜ′̛˷˒′̛⌕。哎我不知道说什么，我真的被戳到了，一方面是定格动画的形式，能够看到在ai泛滥的时代还在用黏土做定格动画搬上荧幕就让人很感动呀，然后就是我本身就很喜欢这个ip，剧情也有自己的风味嘛，小而美，很轻巧点到为止触及一些议题让人会心一笑，既然是万圣节主题也有一些对经典恐怖片的致敬（杰森老婆婆我真的笑退了好吧。）另一方面，属于我的科学怪人爱动物女孩儿/男孩儿到底在哪儿？其实这某种意义上是一种碇真嗣渚薰energy。",
+      "doubanUrl": "https://movie.douban.com/subject/37344902/"
+    },
+    {
+      "id": "37322586",
+      "title": "生日快乐",
+      "originalTitle": "",
+      "year": "2025",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2935834896.jpg",
+      "posterLocal": "/movies/37322586.jpg",
+      "releaseDate": "2026-10-23",
+      "releaseDateLabel": "10月23日",
+      "genres": [
+        "剧情"
+      ],
+      "countries": [
+        "埃及"
+      ],
+      "directors": [
+        "萨拉·戈赫尔"
+      ],
+      "actors": [
+        "朵哈·拉马丹",
+        "哈迪贾·艾哈迈德",
+        "哈南·莫特韦",
+        "内莉·卡里姆",
+        "哈南·优素福"
+      ],
+      "duration": "92分钟",
+      "rating": 8.9,
+      "ratingCount": 39274,
+      "shortComment": "最喜欢的一场戏，是女孩穿上粉色蓬蓬裙前往生日派对，装点着彩灯的三蹦子像南瓜马车般散发出失真的光晕，载着她前往不属于她的世界。有多浪漫迷幻，就有多残忍辛酸。",
+      "doubanUrl": "https://movie.douban.com/subject/37322586/"
+    },
+    {
+      "id": "37509917",
+      "title": "三星堆：未来往事",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936892976.jpg",
+      "posterLocal": "/movies/37509917.jpg",
+      "releaseDate": "2026-10-23",
+      "releaseDateLabel": "10月23日",
+      "genres": [
+        "科幻",
+        "动画"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "越明"
+      ],
+      "actors": [],
+      "duration": "100分钟",
+      "rating": null,
+      "ratingCount": 0,
+      "shortComment": "故事太乱套了",
+      "doubanUrl": "https://movie.douban.com/subject/37509917/"
+    },
+    {
+      "id": "3001114",
+      "title": "沙丘",
+      "originalTitle": "",
+      "year": "2021",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2937593964.jpg",
+      "posterLocal": "/movies/3001114.jpg",
+      "releaseDate": "2026-10-22",
+      "releaseDateLabel": "10月22日",
+      "genres": [
+        "剧情",
+        "科幻",
+        "冒险"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "丹尼斯·维伦纽瓦"
+      ],
+      "actors": [
+        "提莫西·查拉梅",
+        "丽贝卡·弗格森",
+        "奥斯卡·伊萨克",
+        "戴夫·巴蒂斯塔",
+        "赞达亚"
+      ],
+      "duration": "156分钟",
+      "rating": 7.7,
+      "ratingCount": 792395,
+      "shortComment": "大家好，我叫蒂莫西.甜茶。身在贵族家，老爸奥斯卡。母亲力量大，杀人靠说话。海王好兄弟，师傅是灭霸。女友赞达亚，绿了蜘蛛侠。世界很复杂，没人说人话。生来责任大，代价祭全家。皇帝人在哪，看我弄死他。",
+      "doubanUrl": "https://movie.douban.com/subject/3001114/"
+    },
+    {
+      "id": "37068446",
+      "title": "生化危机：爆发夜",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2936442661.jpg",
+      "posterLocal": "/movies/37068446.jpg",
+      "releaseDate": "2026-10-05",
+      "releaseDateLabel": "10月5日",
+      "genres": [
+        "科幻",
+        "惊悚",
+        "恐怖"
+      ],
+      "countries": [
+        "德国"
+      ],
+      "directors": [
+        "扎克·克雷格"
+      ],
+      "actors": [
+        "奥斯汀·艾布拉姆斯",
+        "扎克·切利",
+        "卡莉·瑞斯",
+        "保罗·沃尔特·豪泽",
+        "安德莉亚·米尔特纳"
+      ],
+      "duration": "94分钟",
+      "rating": 7.3,
+      "ratingCount": 261637,
+      "shortComment": "B站有一个短评写的很好：“我感觉最后看着烂是因为导演想讽刺这个世界就是个巨大的草台班子，医生收到货不签字 病毒会泄露是因为不专业，解决问题只派了两个公司人员，甚至只有一个武装人员，全程无政府参与，最后不检查放人，变异了不扎针 ，全都想t ，m跑路。所以故事从开头就暗示了结尾，所有看似很专业的人踏马的一点都不靠谱，而主角这个送外卖的小人物反而完成了任务。”",
+      "doubanUrl": "https://movie.douban.com/subject/37068446/"
+    },
+    {
+      "id": "37247814",
+      "title": "神探之痕迹‎",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2935867001.jpg",
+      "posterLocal": "/movies/37247814.jpg",
+      "releaseDate": "2026-10-01",
+      "releaseDateLabel": "10月1日",
+      "genres": [
+        "犯罪"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "陈思诚"
+      ],
+      "actors": [
+        "张译",
+        "马丽",
+        "陈明昊",
+        "王俊凯",
+        "范丞丞"
+      ],
+      "duration": "140分钟",
+      "rating": 6.6,
+      "ratingCount": 97654,
+      "shortComment": "张译老师在自己的舒适圈之中一去不复返",
+      "doubanUrl": "https://movie.douban.com/subject/37247814/"
+    },
+    {
+      "id": "37667015",
+      "title": "什么意思夫妇",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936493940.jpg",
+      "posterLocal": "/movies/37667015.jpg",
+      "releaseDate": "2026-10-01",
+      "releaseDateLabel": "10月1日",
+      "genres": [
+        "喜剧",
+        "家庭"
+      ],
+      "countries": [
+        "中国大陆"
+      ],
+      "directors": [
+        "沈春阳"
+      ],
+      "actors": [
+        "小沈阳",
+        "沈春阳",
+        "贾冰",
+        "于洋",
+        "魏翔"
+      ],
+      "duration": "106分钟",
+      "rating": 6.3,
+      "ratingCount": 30971,
+      "shortComment": "2.5星，不能说很差，但说“还可以”又有点勉强，整体属于非常平平的一部喜剧片，如果恰好不知道看啥，并且喜欢小沈阳一家可以看。1）贾冰演得特别好，无论威严、虚伪、谦逊、懦弱和良心交杂的样子都是一名领导；2）剧情设定是夫妻灵魂互换，虽然网上都说小沈阳演灵魂互换后很出彩，但是我觉得他只是在舒适区里演一个刻板印象的“娘娘腔”形象，比如他动不动就甩刘海，或者叉臂时手指翘出来，但是明显沈春阳饰演的妻子是个短发，她本身没有甩刘海的习惯性动作，也不需要甩刘海（因为短发不会遮眼），相反沈春阳模仿的小沈阳就细致不少；3）护士长那个角色还挺可爱的",
+      "doubanUrl": "https://movie.douban.com/subject/37667015/"
+    },
+    {
+      "id": "36828393",
+      "title": "野兽之心",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2933185536.jpg",
+      "posterLocal": "/movies/36828393.jpg",
+      "releaseDate": "2026-09-30",
+      "releaseDateLabel": "9月30日",
+      "genres": [
+        "剧情",
+        "动作",
+        "惊悚",
+        "冒险"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "大卫·阿耶"
+      ],
+      "actors": [
+        "布拉德·皮特",
+        "J·K·西蒙斯",
+        "安娜·兰贝",
+        "贾斯廷·梅尔尼克",
+        "肖恩·德泽恩"
+      ],
+      "duration": "101分钟",
+      "rating": 7.3,
+      "ratingCount": 38901,
+      "shortComment": "感谢所有差评，让我把期待降到了足够低，并欣赏到了一部很棒的电影",
+      "doubanUrl": "https://movie.douban.com/subject/36828393/"
+    },
+    {
+      "id": "1292052",
+      "title": "肖申克的救赎",
+      "originalTitle": "",
+      "year": "1994",
+      "poster": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2936346968.jpg",
+      "posterLocal": "/movies/1292052.jpg",
+      "releaseDate": "2026-08-28",
+      "releaseDateLabel": "8月28日",
+      "genres": [
+        "犯罪",
+        "剧情"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "弗兰克·德拉邦特"
+      ],
+      "actors": [
+        "蒂姆·罗宾斯",
+        "摩根·弗里曼",
+        "鲍勃·冈顿",
+        "威廉·赛德勒",
+        "克兰西·布朗"
+      ],
+      "duration": "142分钟",
+      "rating": 9.7,
+      "ratingCount": 3368791,
+      "shortComment": "恐惧让你沦为囚犯，希望让你重获自由。——《肖申克的救赎》",
+      "doubanUrl": "https://movie.douban.com/subject/1292052/"
+    },
+    {
+      "id": "36808876",
+      "title": "奥德赛",
+      "originalTitle": "",
+      "year": "2026",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2933569626.jpg",
+      "posterLocal": "/movies/36808876.jpg",
+      "releaseDate": "2026-08-14",
+      "releaseDateLabel": "8月14日",
+      "genres": [
+        "动作",
+        "历史",
+        "奇幻",
+        "冒险"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "克里斯托弗·诺兰"
+      ],
+      "actors": [
+        "马特·达蒙",
+        "汤姆·霍兰德",
+        "安妮·海瑟薇",
+        "罗伯特·帕丁森",
+        "查理兹·塞隆"
+      ],
+      "duration": "173分钟",
+      "rating": 8.6,
+      "ratingCount": 601309,
+      "shortComment": "大臣们集体敲地板的时候真怕把沙虫引来了",
+      "doubanUrl": "https://movie.douban.com/subject/36808876/"
+    },
+    {
+      "id": "37450627",
+      "title": "痴迷",
+      "originalTitle": "",
+      "year": "2025",
+      "poster": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2934049524.jpg",
+      "posterLocal": "/movies/37450627.jpg",
+      "releaseDate": "2026-07-24",
+      "releaseDateLabel": "7月24日",
+      "genres": [
+        "奇幻",
+        "恐怖"
+      ],
+      "countries": [
+        "美国"
+      ],
+      "directors": [
+        "库里·巴克"
+      ],
+      "actors": [
+        "迈克尔·约翰斯顿",
+        "印达·纳瓦雷特",
+        "库珀·汤姆林森",
+        "梅根·劳利斯",
+        "安迪·里克特"
+      ],
+      "duration": "110分钟",
+      "rating": 7.6,
+      "ratingCount": 311976,
+      "shortComment": "从始至终最恐怖的其实是男主",
+      "doubanUrl": "https://movie.douban.com/subject/37450627/"
+    }
+  ]
+}

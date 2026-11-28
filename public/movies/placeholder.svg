@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="暂无海报">
+  <rect width="200" height="300" fill="#eef4ff"/>
+  <rect x="52" y="92" width="96" height="70" rx="8" fill="#d7e3f4"/>
+  <path d="M52 112h96M52 142h96" stroke="#f5f8ff" stroke-width="4"/>
+  <circle cx="100" cy="127" r="15" fill="#f5f8ff"/>
+  <path d="M96 120l16 7-16 7z" fill="#8fa9cc"/>
+  <text x="100" y="192" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#5f7189">暂无海报</text>
+</svg>

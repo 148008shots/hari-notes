@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { withBase } from "../lib/site";
 import { formatDate, projectStatusClasses, projectStatusLabels, type ProjectStatus } from "../lib/format";
+import { movies, posterSrc, movieDateLabel, todayInShanghai } from "../lib/movies";
 
 const notes = (await getCollection("notes")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -12,6 +13,8 @@ const projects = (await getCollection("projects")).sort(
 );
 const latestNotes = notes.slice(0, 3);
 const selectedProjects = projects.slice(0, 2);
+const today = todayInShanghai();
+const featuredMovies = movies.slice(0, 6);
 ---
 <BaseLayout title="hari-Notes · 个人项目与知识沉淀" description="一个使用 Astro 和 Markdown 维护的中文个人知识站。">
   <section class="hero">
@@ -49,6 +52,35 @@ const selectedProjects = projects.slice(0, 2);
                 {entry.data.stack.slice(0, 2).map((item) => (
                   <span class="tag">{item}</span>
                 ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="main-container">
+      <div class="section-heading">
+        <h2>近期院线</h2>
+        <a href={withBase("/movies/")}>全部电影 →</a>
+      </div>
+      <div class="movie-strip">
+        {
+          featuredMovies.map((movie) => (
+            <article class="movie-mini">
+              <a class="movie-mini-poster" href={movie.doubanUrl} target="_blank" rel="noopener noreferrer">
+                <img src={posterSrc(movie)} alt={`${movie.title} 海报`} loading="lazy" decoding="async" />
+              </a>
+              <h3>
+                <a href={movie.doubanUrl} target="_blank" rel="noopener noreferrer">
+                  {movie.title}
+                </a>
+              </h3>
+              <div class="movie-mini-meta">
+                <span>{movieDateLabel(movie, today)}</span>
+                <span class="movie-mini-rating">{movie.rating ? movie.rating.toFixed(1) : "暂无"}</span>
               </div>
             </article>
           ))

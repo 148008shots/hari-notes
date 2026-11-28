@@ -80,6 +80,18 @@ featured: true
 
 `status` 可用值：`active`、`paused`、`completed`。
 
+## 电影榜单
+
+站点包含一个“近期院线”页面，数据来自豆瓣“正在热映”片单，每周一 08:00（Asia/Shanghai）由 GitHub Actions 自动更新。
+
+手动更新：
+
+```powershell
+npm run update:movies
+```
+
+脚本会生成 `src/data/movies.json` 和 `public/movies/` 下的海报，提交后随站点一起部署。豆瓣接口有 IP 限流，脚本使用 `subject_abstract` 接口并限制请求频率；若抓取失败，保留旧快照，不影响构建。
+
 ## 部署
 
 推送 `main` 分支后，GitHub Actions 会自动构建并发布到 GitHub Pages。

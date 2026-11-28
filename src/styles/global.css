@@ -453,3 +453,392 @@ a:hover {
     width: min(820px, calc(100% - 36px));
   }
 }
+
+/* ---------- 电影榜单 ---------- */
+.movie-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 30px;
+}
+
+.movie-page-header .page-title {
+  margin-bottom: 14px;
+}
+
+.movie-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.movie-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.movie-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.movie-table th {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.movie-table th:nth-child(1) { width: 44%; }
+.movie-table th:nth-child(2) { width: 12%; }
+.movie-table th:nth-child(3) { width: 20%; }
+.movie-table th:nth-child(4) { width: 12%; }
+.movie-table th:nth-child(5) { width: 12%; }
+
+.movie-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.movie-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.movie-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.movie-table tbody tr[hidden] {
+  display: none;
+}
+
+.movie-main {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+}
+
+.poster-frame {
+  flex: 0 0 62px;
+  width: 62px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+.poster-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-info {
+  min-width: 0;
+}
+
+.movie-info h2 {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+
+.movie-info h2 a {
+  color: inherit;
+}
+
+.movie-info h2 a:hover {
+  color: var(--primary-dark);
+}
+
+.movie-meta {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.movie-comment {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #4a5b73;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.comment-label {
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.movie-date {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.movie-date.is-today {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.78rem;
+}
+
+.movie-credits p {
+  margin: 0 0 5px;
+  color: #3b4c63;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.movie-credits p:last-child {
+  margin-bottom: 0;
+}
+
+.movie-credits span {
+  margin-right: 5px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.movie-rating {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rating-value {
+  color: #b45309;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rating-count {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.rating-empty {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.movie-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.load-more {
+  display: block;
+  margin: 26px auto 0;
+}
+
+.movie-footnote {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.movie-footnote a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 首页电影精选 */
+.movie-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.movie-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.movie-mini-poster {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  box-shadow: var(--shadow);
+}
+
+.movie-mini-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.movie-mini:hover .movie-mini-poster img {
+  transform: scale(1.04);
+}
+
+.movie-mini h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.movie-mini h3 a {
+  display: -webkit-box;
+  overflow: hidden;
+  color: inherit;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.movie-mini h3 a:hover {
+  color: var(--primary-dark);
+}
+
+.movie-mini-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.movie-mini-rating {
+  color: #b45309;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .movie-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .movie-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .movie-table thead {
+    display: none;
+  }
+
+  .movie-table,
+  .movie-table tbody,
+  .movie-table tr,
+  .movie-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .movie-table tr {
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .movie-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .movie-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .movie-table td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .movie-table td[data-label] {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin-top: 8px;
+  }
+
+  .movie-table td[data-label]::before {
+    flex: 0 0 58px;
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .movie-table td.movie-credits {
+    display: block;
+  }
+
+  .movie-table td.movie-credits::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .movie-main {
+    gap: 12px;
+  }
+
+  .poster-frame {
+    flex-basis: 72px;
+    width: 72px;
+  }
+
+  .movie-comment {
+    -webkit-line-clamp: 3;
+  }
+
+  .movie-rating {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 620px) {
+  .movie-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .movie-summary {
+    white-space: normal;
+  }
+
+  .movie-page-header .page-title {
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  }
+}
