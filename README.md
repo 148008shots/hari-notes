@@ -146,6 +146,14 @@ npm run update:rankings
 
 需要 `.env` 中的 TMDB 凭证；本地访问 TMDB 如需代理，配置 `HTTPS_PROXY`。
 
+### 已看筛选与上映时间
+
+- 每行“标记已看”按钮：把影片标记为已看，状态保存在浏览器 `localStorage`。
+- “只看未看”：隐藏当前分类中已看的影片。
+- “上映时间”：按近一个月 / 近3个月 / 近6个月 / 近一年筛选。
+- “清除本地已看记录”：清除浏览器本地保存的已看状态。
+- 跨设备：把条目 ID 加入 `src/data/watched.json`（字符串数组），页面会合并本地与静态列表；条目 ID 可在页面 HTML 的 `data-item-id` 属性中查看。
+
 ## 部署
 
 推送 `main` 分支后，GitHub Actions 会自动构建并发布到 GitHub Pages。

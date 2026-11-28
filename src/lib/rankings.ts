@@ -1,4 +1,5 @@
 import data from "../data/rankings.json";
+import watchedData from "../data/watched.json";
 import { withBase } from "./site";
 
 export interface RankingItem {
@@ -34,6 +35,9 @@ export interface RankingsData {
 }
 
 export const rankingsData = data as RankingsData;
+export const staticWatchedIds: string[] = Array.isArray(watchedData)
+  ? watchedData.map((item) => String(item))
+  : [];
 export const movieRankings = rankingsData.movies;
 export const tvRankings = rankingsData.tv;
 export const animeRankings = rankingsData.anime;

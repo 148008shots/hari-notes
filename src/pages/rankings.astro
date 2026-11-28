@@ -1,11 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import RankingTable from "../components/RankingTable.astro";
-import { animeRankings, movieRankings, rankingsData, tvRankings } from "../lib/rankings";
+import {
+  animeRankings,
+  movieRankings,
+  rankingsData,
+  staticWatchedIds,
+  tvRankings,
+} from "../lib/rankings";
 ---
 <BaseLayout
   title="影视榜单 · hari-Notes"
-  description="全球电影、电视剧与动漫高分收藏榜，数据来自 TMDB 与 AniList。"
+  description="全球电影、电视剧与动漫高分收藏榜，支持已看筛选和上映时间筛选。"
 >
   <section class="page-section movie-page ranking-page">
     <div class="main-container">
@@ -63,6 +69,25 @@ import { animeRankings, movieRankings, rankingsData, tvRankings } from "../lib/r
         </button>
       </div>
 
+      <div class="ranking-toolbar">
+        <label class="filter-toggle">
+          <input type="checkbox" id="unwatched-only" />
+          <span>只看未看</span>
+        </label>
+        <label for="release-filter">上映时间</label>
+        <select id="release-filter">
+          <option value="all">全部时间</option>
+          <option value="1m">近一个月</option>
+          <option value="3m">近3个月</option>
+          <option value="6m">近6个月</option>
+          <option value="1y">近一年</option>
+        </select>
+        <span class="ranking-status" id="ranking-status" aria-live="polite"></span>
+        <button class="clear-watched" id="clear-watched" type="button" hidden>
+          清除本地已看记录
+        </button>
+      </div>
+
       <section
         class="ranking-panel"
         id="panel-movies"
@@ -103,25 +128,158 @@ import { animeRankings, movieRankings, rankingsData, tvRankings } from "../lib/r
     </div>
   </section>
 
+  <script type="application/json" id="static-watched" set:html={JSON.stringify(staticWatchedIds)} />
+
   <script>
     const TAB_NAMES = ["movies", "tv", "anime"];
+    const INITIAL_COUNT = 30;
+    const STORAGE_KEY = "hari-notes:watched";
+    const RANGE_DAYS: Record<string, number> = { all: 0, "1m": 30, "3m": 90, "6m": 180, "1y": 365 };
+    const RANGE_LABELS: Record<string, string> = {
+      all: "全部时间",
+      "1m": "近一个月",
+      "3m": "近3个月",
+      "6m": "近6个月",
+      "1y": "近一年",
+    };
+
     const tabs = Array.from(document.querySelectorAll<HTMLElement>("[data-ranking-tab]"));
     const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-ranking-panel]"));
+    const unwatchedCheckbox = document.getElementById("unwatched-only") as HTMLInputElement | null;
+    const releaseSelect = document.getElementById("release-filter") as HTMLSelectElement | null;
+    const statusEl = document.getElementById("ranking-status");
+    const clearButton = document.getElementById("clear-watched") as HTMLButtonElement | null;
+
+    const staticWatched = parseIdArray(
+      document.getElementById("static-watched")?.textContent || "[]"
+    );
+    const localWatched = loadLocalWatched();
+    let watchedIds = new Set([...staticWatched, ...localWatched]);
+    let activeTab = "movies";
+    let unwatchedOnly = false;
+    let releaseRange = "all";
+    const expanded = new Set<string>();
+
+    function parseIdArray(text: string): string[] {
+      try {
+        const value = JSON.parse(text);
+        return Array.isArray(value) ? value.map((item) => String(item)) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function loadLocalWatched(): Set<string> {
+      try {
+        const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return new Set(Array.isArray(value) ? value.map((item) => String(item)) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveLocalWatched() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...localWatched]));
+      } catch {
+        // localStorage 不可用时静默降级
+      }
+    }
+
+    function toLocalIsoDate(date: Date): string {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function getCutoff(): string | null {
+      const days = RANGE_DAYS[releaseRange] || 0;
+      if (!days) return null;
+      const date = new Date();
+      date.setHours(0, 0, 0, 0);
+      date.setDate(date.getDate() - days);
+      return toLocalIsoDate(date);
+    }
+
+    function updateWatchedButtons() {
+      document.querySelectorAll<HTMLElement>("[data-watched-id]").forEach((button) => {
+        const watched = watchedIds.has(button.dataset.watchedId || "");
+        button.setAttribute("aria-pressed", watched ? "true" : "false");
+        button.textContent = watched ? "已看 ✓" : "标记已看";
+      });
+    }
+
+    function updateStatus(visibleCount: number, totalMatching: number, watchedCount: number) {
+      if (!statusEl) return;
+      const parts = [`当前显示 ${visibleCount} / ${totalMatching} 部`];
+      if (unwatchedOnly) parts.push("已隐藏已看");
+      if (releaseRange !== "all") parts.push(RANGE_LABELS[releaseRange]);
+      if (watchedCount > 0) parts.push(`已看 ${watchedCount} 部`);
+      statusEl.textContent = parts.join(" · ");
+    }
+
+    function updateClearButton() {
+      if (clearButton) clearButton.hidden = localWatched.size === 0;
+    }
+
+    function applyFilters() {
+      const panel = document.getElementById(`panel-${activeTab}`);
+      if (!panel) return;
+
+      const rows = Array.from(panel.querySelectorAll<HTMLElement>("tbody tr"));
+      const cutoff = getCutoff();
+      const hasFilter = unwatchedOnly || releaseRange !== "all";
+      const isExpanded = expanded.has(activeTab);
+      let totalMatching = 0;
+      let visibleCount = 0;
+      let watchedCount = 0;
+
+      rows.forEach((row, index) => {
+        const watched = watchedIds.has(row.dataset.itemId || "");
+        if (watched) watchedCount += 1;
+        row.classList.toggle("is-watched", watched);
+
+        const releaseDate = row.dataset.releaseDate || "";
+        const dateOk = !cutoff || (releaseDate !== "" && releaseDate >= cutoff);
+        const watchedOk = !unwatchedOnly || !watched;
+        const matches = dateOk && watchedOk;
+        if (matches) totalMatching += 1;
+
+        const visible = matches && (hasFilter || isExpanded || index < INITIAL_COUNT);
+        row.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      const loadMore = panel.querySelector<HTMLElement>("[data-ranking-target]");
+      if (loadMore) {
+        if (hasFilter) {
+          loadMore.hidden = true;
+        } else {
+          const remaining = totalMatching - visibleCount;
+          loadMore.hidden = remaining <= 0;
+          loadMore.textContent = `加载更多（还有 ${remaining} 部）`;
+        }
+      }
+
+      updateWatchedButtons();
+      updateStatus(visibleCount, totalMatching, watchedCount);
+      updateClearButton();
+    }
 
     function activateTab(name: string, updateHash = false) {
-      const active = TAB_NAMES.includes(name) ? name : "movies";
+      activeTab = TAB_NAMES.includes(name) ? name : "movies";
       tabs.forEach((tab) => {
-        const isActive = tab.dataset.rankingTab === active;
+        const isActive = tab.dataset.rankingTab === activeTab;
         tab.setAttribute("aria-selected", isActive ? "true" : "false");
         tab.tabIndex = isActive ? 0 : -1;
       });
       panels.forEach((panel) => {
-        panel.hidden = panel.dataset.rankingPanel !== active;
+        panel.hidden = panel.dataset.rankingPanel !== activeTab;
       });
-      if (updateHash) history.replaceState(null, "", `#${active}`);
+      if (updateHash) history.replaceState(null, "", `#${activeTab}`);
+      applyFilters();
     }
-
-    activateTab(window.location.hash.replace("#", ""));
 
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => {
@@ -140,20 +298,49 @@ import { animeRankings, movieRankings, rankingsData, tvRankings } from "../lib/r
       });
     });
 
-    document.querySelectorAll<HTMLElement>("[data-ranking-target]").forEach((button) => {
-      const target = button.dataset.rankingTarget;
-      if (!target) return;
-      const panel = document.getElementById(`panel-${target}`);
-      if (!panel) return;
+    unwatchedCheckbox?.addEventListener("change", () => {
+      unwatchedOnly = unwatchedCheckbox.checked;
+      expanded.clear();
+      applyFilters();
+    });
 
-      const extraRows = panel.querySelectorAll<HTMLElement>('tr[data-extra="true"]');
-      extraRows.forEach((row) => row.setAttribute("hidden", ""));
-      button.removeAttribute("hidden");
+    releaseSelect?.addEventListener("change", () => {
+      releaseRange = releaseSelect.value;
+      expanded.clear();
+      applyFilters();
+    });
 
+    clearButton?.addEventListener("click", () => {
+      if (!window.confirm("确定清除浏览器本地保存的已看记录吗？")) return;
+      localWatched.clear();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+      watchedIds = new Set(staticWatched);
+      applyFilters();
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-watched-id]").forEach((button) => {
       button.addEventListener("click", () => {
-        extraRows.forEach((row) => row.removeAttribute("hidden"));
-        button.remove();
+        const id = button.dataset.watchedId;
+        if (!id) return;
+        if (localWatched.has(id)) localWatched.delete(id);
+        else localWatched.add(id);
+        saveLocalWatched();
+        watchedIds = new Set([...staticWatched, ...localWatched]);
+        applyFilters();
       });
     });
+
+    document.querySelectorAll<HTMLElement>("[data-ranking-target]").forEach((button) => {
+      button.addEventListener("click", () => {
+        expanded.add(activeTab);
+        applyFilters();
+      });
+    });
+
+    activateTab(window.location.hash.replace("#", ""));
   </script>
 </BaseLayout>

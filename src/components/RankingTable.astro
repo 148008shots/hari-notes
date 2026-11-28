@@ -6,11 +6,9 @@ interface Props {
   items: RankingItem[];
   id: string;
   label: string;
-  initialCount?: number;
 }
 
-const { items, id, label, initialCount = 30 } = Astro.props;
-const remaining = items.length - Math.min(initialCount, items.length);
+const { items, id, label } = Astro.props;
 
 function rankClass(rank: number): string {
   if (rank === 1) return "top-1";
@@ -43,13 +41,13 @@ function creditLabel(item: RankingItem): string {
         <th scope="col">年份 / 类型</th>
         <th scope="col">主创</th>
         <th scope="col">评分</th>
-        <th scope="col">详情</th>
+        <th scope="col">操作</th>
       </tr>
     </thead>
     <tbody>
       {
-        items.map((item, index) => (
-          <tr data-extra={index >= initialCount ? "true" : undefined}>
+        items.map((item) => (
+          <tr data-item-id={item.id} data-release-date={item.releaseDate || ""}>
             <td class="rank-cell" data-label="排名">
               <span class={`rank-badge ${rankClass(item.rank)}`}>{item.rank}</span>
             </td>
@@ -105,10 +103,20 @@ function creditLabel(item: RankingItem): string {
                 <span class="rating-empty">暂无评分</span>
               )}
             </td>
-            <td data-label="详情">
-              <a class="movie-link" href={item.detailUrl} target="_blank" rel="noopener noreferrer">
-                {item.source === "anilist" ? "AniList →" : "TMDB →"}
-              </a>
+            <td data-label="操作">
+              <div class="ranking-actions">
+                <button
+                  class="watched-toggle"
+                  type="button"
+                  data-watched-id={item.id}
+                  aria-pressed="false"
+                >
+                  标记已看
+                </button>
+                <a class="movie-link" href={item.detailUrl} target="_blank" rel="noopener noreferrer">
+                  {item.source === "anilist" ? "AniList →" : "TMDB →"}
+                </a>
+              </div>
             </td>
           </tr>
         ))
@@ -117,15 +125,11 @@ function creditLabel(item: RankingItem): string {
   </table>
 </div>
 
-{
-  remaining > 0 && (
-    <button
-      class="button secondary load-more ranking-load-more"
-      type="button"
-      data-ranking-target={id}
-      hidden
-    >
-      加载更多（还有 {remaining} 部）
-    </button>
-  )
-}
+<button
+  class="button secondary load-more ranking-load-more"
+  type="button"
+  data-ranking-target={id}
+  hidden
+>
+  加载更多
+</button>

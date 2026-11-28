@@ -891,12 +891,107 @@ a:hover {
   display: none;
 }
 
+.ranking-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 18px;
+}
+
+.ranking-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.ranking-toolbar select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+}
+
+.filter-toggle {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.filter-toggle input {
+  accent-color: var(--primary);
+}
+
+.ranking-status {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.clear-watched {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ranking-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.watched-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.watched-toggle:hover {
+  border-color: #b3ceff;
+  color: var(--primary-dark);
+}
+
+.watched-toggle[aria-pressed="true"] {
+  border-color: #bbf7d0;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ranking-table tr.is-watched {
+  background: #f8fafc;
+}
+
+.ranking-table tr.is-watched .movie-info h2 a {
+  color: var(--muted);
+}
+
 .ranking-table th:nth-child(1) { width: 6%; }
-.ranking-table th:nth-child(2) { width: 40%; }
+.ranking-table th:nth-child(2) { width: 36%; }
 .ranking-table th:nth-child(3) { width: 16%; }
 .ranking-table th:nth-child(4) { width: 20%; }
 .ranking-table th:nth-child(5) { width: 10%; }
-.ranking-table th:nth-child(6) { width: 8%; }
+.ranking-table th:nth-child(6) { width: 12%; }
 
 .rank-badge {
   display: inline-grid;
@@ -991,5 +1086,15 @@ a:hover {
     height: 30px;
     border-radius: 8px;
     font-size: 0.8rem;
+  }
+
+  .ranking-toolbar {
+    gap: 10px 14px;
+  }
+
+  .ranking-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
   }
 }
