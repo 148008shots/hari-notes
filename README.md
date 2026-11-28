@@ -115,6 +115,14 @@ TMDB_API_TOKEN=你的_token
 npm run check:tmdb
 ```
 
+如果本地访问 TMDB 超时（Node 的 `fetch` 默认不读系统代理），在 `.env` 中加：
+
+```dotenv
+HTTPS_PROXY=http://127.0.0.1:10808
+```
+
+端口按你本机代理软件的混合端口填写。GitHub Actions 不需要配置代理。
+
 6. GitHub Actions：在仓库 `Settings → Secrets and variables → Actions` 新建 Secret `TMDB_API_TOKEN`（或 `TMDB_API_KEY`），值与 `.env` 相同。部署时工作流会自动注入。
 
 `.env.example` 是配置模板，可以提交；`.env` 包含真实密钥，已被 `.gitignore` 忽略，不要提交。

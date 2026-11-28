@@ -14,5 +14,8 @@
   },
   "dependencies": {
     "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "undici": "^6.29.1"
   }
 }

@@ -40,6 +40,19 @@ function loadEnvFile(filePath) {
 
 loadEnvFile(ENV_FILE);
 
+const proxyUrl =
+  process.env.HTTPS_PROXY?.trim() ||
+  process.env.https_proxy?.trim() ||
+  process.env.HTTP_PROXY?.trim() ||
+  process.env.http_proxy?.trim() ||
+  "";
+
+if (proxyUrl) {
+  const { ProxyAgent, setGlobalDispatcher } = await import("undici");
+  setGlobalDispatcher(new ProxyAgent(proxyUrl));
+  console.log(`使用代理: ${proxyUrl}`);
+}
+
 const token = process.env.TMDB_API_TOKEN?.trim();
 const apiKey = process.env.TMDB_API_KEY?.trim();
 
