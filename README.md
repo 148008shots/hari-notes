@@ -82,15 +82,15 @@ featured: true
 
 ## 电影榜单
 
-站点包含一个“近期院线”页面，数据来自豆瓣“正在热映”片单，每周一 08:00（Asia/Shanghai）由 GitHub Actions 自动更新。
+站点包含一个“近期院线”页面，数据来自豆瓣“正在热映”片单。每次部署前会自动刷新电影数据（失败时沿用仓库内的快照），并按每周一 08:00（Asia/Shanghai）的定时任务自动部署。
 
-手动更新：
+手动刷新快照：
 
 ```powershell
 npm run update:movies
 ```
 
-脚本会生成 `src/data/movies.json` 和 `public/movies/` 下的海报，提交后随站点一起部署。豆瓣接口有 IP 限流，脚本使用 `subject_abstract` 接口并限制请求频率；若抓取失败，保留旧快照，不影响构建。
+脚本会生成 `src/data/movies.json` 和 `public/movies/` 下的海报。豆瓣接口有 IP 限流，脚本使用 `subject_abstract` 接口并限制请求频率；若抓取失败，保留旧快照，不影响构建。
 
 ## 部署
 
@@ -103,3 +103,4 @@ https://148008shots.github.io/hari-notes/
 ```
 
 首次部署完成后，还需要在 GitHub 仓库的 `Settings → Pages → Build and deployment → Source` 中选择 `GitHub Actions`。
+
