@@ -1,0 +1,131 @@
+---
+import { formatRatingCount } from "../lib/movies";
+import { rankingPosterSrc, type RankingItem } from "../lib/rankings";
+
+interface Props {
+  items: RankingItem[];
+  id: string;
+  label: string;
+  initialCount?: number;
+}
+
+const { items, id, label, initialCount = 30 } = Astro.props;
+const remaining = items.length - Math.min(initialCount, items.length);
+
+function rankClass(rank: number): string {
+  if (rank === 1) return "top-1";
+  if (rank === 2) return "top-2";
+  if (rank === 3) return "top-3";
+  return "";
+}
+
+function metaLine(item: RankingItem): string {
+  const parts: string[] = [];
+  if (item.year) parts.push(String(item.year));
+  if (item.genres.length > 0) parts.push(item.genres.join(" / "));
+  if (item.countries.length > 0) parts.push(item.countries.join(" / "));
+  if (item.duration) parts.push(item.duration);
+  if (item.episodes) parts.push(`${item.episodes} 集`);
+  return parts.join(" · ");
+}
+
+function creditLabel(item: RankingItem): string {
+  return item.mediaType === "tv" || item.source === "anilist" ? "主创" : "导演";
+}
+---
+<div class="ranking-table-wrap">
+  <table class="movie-table ranking-table">
+    <caption class="sr-only">{label}榜单</caption>
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">影片</th>
+        <th scope="col">年份 / 类型</th>
+        <th scope="col">主创</th>
+        <th scope="col">评分</th>
+        <th scope="col">详情</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        items.map((item, index) => (
+          <tr data-extra={index >= initialCount ? "true" : undefined}>
+            <td class="rank-cell" data-label="排名">
+              <span class={`rank-badge ${rankClass(item.rank)}`}>{item.rank}</span>
+            </td>
+            <td class="movie-cell-main">
+              <div class="movie-main">
+                <div class="poster-frame">
+                  <img
+                    src={rankingPosterSrc(item)}
+                    alt={`${item.title} 海报`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="movie-info">
+                  <h2>
+                    <a href={item.detailUrl} target="_blank" rel="noopener noreferrer">
+                      {item.title}
+                    </a>
+                  </h2>
+                  {item.originalTitle && item.originalTitle !== item.title && (
+                    <p class="movie-original">{item.originalTitle}</p>
+                  )}
+                  <p class="movie-meta">{metaLine(item)}</p>
+                  {item.overview && <p class="movie-comment">{item.overview}</p>}
+                </div>
+              </div>
+            </td>
+            <td data-label="年份 / 类型">
+              <span class="ranking-year">{item.year ?? "—"}</span>
+              <span class="ranking-format">{item.format}</span>
+            </td>
+            <td data-label="主创" class="movie-credits">
+              <p>
+                <span>{creditLabel(item)}</span>
+                {item.directors.length > 0 ? item.directors.join("、") : "—"}
+              </p>
+              <p>
+                <span>主演</span>
+                {item.cast.length > 0 ? item.cast.join("、") : "—"}
+              </p>
+            </td>
+            <td data-label="评分">
+              {item.rating ? (
+                <span class="movie-rating">
+                  <span class="rating-value">{item.rating.toFixed(1)}</span>
+                  <span class="rating-count">
+                    {item.source === "anilist"
+                      ? `人气 ${formatRatingCount(item.ratingCount)}`
+                      : `${formatRatingCount(item.ratingCount)} 人`}
+                  </span>
+                </span>
+              ) : (
+                <span class="rating-empty">暂无评分</span>
+              )}
+            </td>
+            <td data-label="详情">
+              <a class="movie-link" href={item.detailUrl} target="_blank" rel="noopener noreferrer">
+                {item.source === "anilist" ? "AniList →" : "TMDB →"}
+              </a>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+{
+  remaining > 0 && (
+    <button
+      class="button secondary load-more ranking-load-more"
+      type="button"
+      data-ranking-target={id}
+      hidden
+    >
+      加载更多（还有 {remaining} 部）
+    </button>
+  )
+}

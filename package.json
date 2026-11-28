@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "update:movies": "node scripts/update-movies.mjs",
-    "check:tmdb": "node scripts/check-tmdb.mjs"
+    "check:tmdb": "node scripts/check-tmdb.mjs",
+    "update:rankings": "node scripts/update-rankings.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

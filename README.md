@@ -28,6 +28,8 @@ src/
     notes/       笔记 Markdown
     projects/    项目 Markdown
   content.config.ts  内容字段定义
+  components/   可复用组件（如榜单表格）
+  data/         构建时读取的数据快照（电影、榜单）
   layouts/       共享页面布局
   lib/           路径和格式化辅助函数
   pages/         首页、列表页、详情页、关于页
@@ -126,6 +128,23 @@ HTTPS_PROXY=http://127.0.0.1:10808
 6. GitHub Actions：在仓库 `Settings → Secrets and variables → Actions` 新建 Secret `TMDB_API_TOKEN`（或 `TMDB_API_KEY`），值与 `.env` 相同。部署时工作流会自动注入。
 
 `.env.example` 是配置模板，可以提交；`.env` 包含真实密钥，已被 `.gitignore` 忽略，不要提交。
+
+## 影视榜单
+
+站点包含一个“影视榜单”页面，覆盖全球电影、电视剧和动漫：
+
+- 电影：TMDB Top 100（`vote_count.gte=3000`，排除动画类型）
+- 电视剧：TMDB Top 100（`vote_count.gte=3000`，排除动画/新闻/真人秀/脱口秀/肥皂剧）
+- 动漫：TMDB 动画电影/剧集 + AniList 高分榜，去重后取前 50
+- 更新：部署前自动刷新，失败时沿用仓库内快照
+
+手动刷新：
+
+```powershell
+npm run update:rankings
+```
+
+需要 `.env` 中的 TMDB 凭证；本地访问 TMDB 如需代理，配置 `HTTPS_PROXY`。
 
 ## 部署
 
