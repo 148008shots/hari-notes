@@ -33,6 +33,10 @@ jobs:
       - name: Refresh movie data
         run: node scripts/update-movies.mjs
         continue-on-error: true
+        # TMDB 凭证由仓库 Secret 注入，供后续影视榜单数据脚本使用
+        env:
+          TMDB_API_TOKEN: ${{ secrets.TMDB_API_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
 
       - name: Install dependencies
         run: npm ci
@@ -55,4 +59,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

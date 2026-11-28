@@ -92,6 +92,33 @@ npm run update:movies
 
 脚本会生成 `src/data/movies.json` 和 `public/movies/` 下的海报。豆瓣接口有 IP 限流，脚本使用 `subject_abstract` 接口并限制请求频率；若抓取失败，保留旧快照，不影响构建。
 
+## TMDB 配置（影视榜单用）
+
+全球电影/电视剧/动漫榜单使用 TMDB + AniList。TMDB 需要免费 API 凭证：
+
+1. 注册并登录 [TMDB](https://www.themoviedb.org/signup)
+2. 打开 [Settings → API](https://www.themoviedb.org/settings/api)，申请 API Key
+3. 复制 **API Read Access Token (v4)**（推荐），或 **API Key (v3)**
+4. 在项目根目录的 `.env` 中填写（该文件已被 Git 忽略）：
+
+```dotenv
+# 推荐：v4 Read Access Token，只填 token，不要带 "Bearer " 前缀
+TMDB_API_TOKEN=你的_token
+
+# 备选：v3 API Key
+# TMDB_API_KEY=你的_v3_key
+```
+
+5. 验证凭证：
+
+```powershell
+npm run check:tmdb
+```
+
+6. GitHub Actions：在仓库 `Settings → Secrets and variables → Actions` 新建 Secret `TMDB_API_TOKEN`（或 `TMDB_API_KEY`），值与 `.env` 相同。部署时工作流会自动注入。
+
+`.env.example` 是配置模板，可以提交；`.env` 包含真实密钥，已被 `.gitignore` 忽略，不要提交。
+
 ## 部署
 
 推送 `main` 分支后，GitHub Actions 会自动构建并发布到 GitHub Pages。
@@ -103,4 +130,3 @@ https://148008shots.github.io/hari-notes/
 ```
 
 首次部署完成后，还需要在 GitHub 仓库的 `Settings → Pages → Build and deployment → Source` 中选择 `GitHub Actions`。
-

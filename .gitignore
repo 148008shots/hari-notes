@@ -6,4 +6,5 @@ npm-debug.log*
 Thumbs.db
 .env
 .env.*
+!.env.example
 .npm-cache/
