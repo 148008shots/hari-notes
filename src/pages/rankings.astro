@@ -81,6 +81,12 @@ import {
           <option value="3m">近3个月</option>
           <option value="6m">近6个月</option>
           <option value="1y">近一年</option>
+          <option value="2y">近2年</option>
+          <option value="3y">近3年</option>
+          <option value="4y">近4年</option>
+          <option value="5y">近5年</option>
+          <option value="8y">近8年</option>
+          <option value="10y">近10年</option>
         </select>
         <span class="ranking-status" id="ranking-status" aria-live="polite"></span>
         <button class="clear-watched" id="clear-watched" type="button" hidden>
@@ -134,13 +140,31 @@ import {
     const TAB_NAMES = ["movies", "tv", "anime"];
     const INITIAL_COUNT = 30;
     const STORAGE_KEY = "hari-notes:watched";
-    const RANGE_DAYS: Record<string, number> = { all: 0, "1m": 30, "3m": 90, "6m": 180, "1y": 365 };
+    const RANGE_DAYS: Record<string, number> = {
+      all: 0,
+      "1m": 30,
+      "3m": 90,
+      "6m": 180,
+      "1y": 365,
+      "2y": 730,
+      "3y": 1095,
+      "4y": 1460,
+      "5y": 1825,
+      "8y": 2920,
+      "10y": 3650,
+    };
     const RANGE_LABELS: Record<string, string> = {
       all: "全部时间",
       "1m": "近一个月",
       "3m": "近3个月",
       "6m": "近6个月",
       "1y": "近一年",
+      "2y": "近2年",
+      "3y": "近3年",
+      "4y": "近4年",
+      "5y": "近5年",
+      "8y": "近8年",
+      "10y": "近10年",
     };
 
     const tabs = Array.from(document.querySelectorAll<HTMLElement>("[data-ranking-tab]"));
